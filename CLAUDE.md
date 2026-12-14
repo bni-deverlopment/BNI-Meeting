@@ -7,6 +7,7 @@
 - GitHub: bni-deverlopment/BNI-Meeting (branch `main`)
 - Supabase project ref: `mgfbxgdatgxxrqmeyzlw` (ap-southeast-1) — แยกจาก ToolLife (`ixyajhndojircvagasep`) ห้ามสลับ
 - Cloudflare Worker: `bni-meeting` (static assets จาก `dist/`) — แยกจาก Worker ของ ToolLife
+- เว็บจริง: https://bni-meeting.bni-industry2.workers.dev (push `main` แล้ว Cloudflare build + deploy เอง · ต้องเปิด toggle workers.dev ไว้)
 - ระบบเดิม: หน้า HTML ใน `OneDrive\Documents\Code` · ข้อมูลเดิม Google Sheet `19N4R10ASZWWYNGAag8JauqGl38AL9zVx7V3K6197_VI`
 
 ## กติกาธุรกิจ

@@ -2,6 +2,8 @@
 
 ระบบจองห้องประชุม BNI (React + Vite + Tailwind · Supabase · Cloudflare Workers)
 
+เว็บจริง: https://bni-meeting.bni-industry2.workers.dev
+
 | หน้า | URL |
 |---|---|
 | หน้าหลัก | `/` |
