@@ -1,0 +1,11 @@
+// Cloudflare Workers (Static Assets) — แยกจาก Worker ของ ToolLife
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "bni-meeting",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // React Router: ทุก path ที่ไม่ใช่ไฟล์จริง ให้ส่ง index.html
+    "not_found_handling": "single-page-application"
+  }
+}

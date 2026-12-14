@@ -1,0 +1,31 @@
+# BNI Meeting — กฎของโปรเจกต์
+
+ระบบจองห้องประชุม บริษัท Bolt & Nut Industry แทน Google Apps Script + Google Sheet เดิม (ช้า)
+ใช้ Cloudflare Workers + GitHub + Supabase (แพ็กฟรี) — โครงเดียวกับโปรเจกต์ BNI-ToolLife-Project
+
+## ที่อยู่สำคัญ
+- GitHub: bni-deverlopment/BNI-Meeting (branch `main`)
+- Supabase project ref: `mgfbxgdatgxxrqmeyzlw` (ap-southeast-1) — แยกจาก ToolLife (`ixyajhndojircvagasep`) ห้ามสลับ
+- Cloudflare Worker: `bni-meeting` (static assets จาก `dist/`) — แยกจาก Worker ของ ToolLife
+- ระบบเดิม: หน้า HTML ใน `OneDrive\Documents\Code` · ข้อมูลเดิม Google Sheet `19N4R10ASZWWYNGAag8JauqGl38AL9zVx7V3K6197_VI`
+
+## กติกาธุรกิจ
+- พนักงาน **ไม่ต้องล็อกอิน**: จอง / ยกเลิก (ถ้ายังไม่จบ) / เพิ่มรูป ได้ทุกคน · ชื่อผู้จอง + แผนกกรอกเองทุกครั้ง
+- **แอดมิน** = ล็อกอินด้วย Google และอีเมลอยู่ในตาราง `admin_user` → แก้ห้อง/เวลา, ลากย้ายห้อง, ยกเลิกรายการที่จบแล้ว, ลบรูป, จองย้อนหลัง
+- 4 ห้อง (ตาราง `room`) · จองได้ 08:00–17:00 ทีละ 30 นาที · ห้ามเวลาซ้อน (exclusion constraint `reservation_no_overlap`)
+- หัวข้อ "อื่นๆ" ต้องกรอกรายละเอียด · ยกเลิก = soft delete (`cancelled_at`) ไม่ลบจริง
+- จอหน้าห้อง `/display/<room id>` + ปุ่มจองด่วน 30/60/90 นาที (เริ่มช่วง 30 นาทีปัจจุบัน)
+- รูปเก็บใน Storage bucket `meeting-photos/<reservation_id>/...` · รูปเก่าเป็น `photo.legacy_drive_id` (ลิงก์ Google Drive)
+- แจ้งเตือน LINE: Edge Function `line-notify` (secrets `LINE_CHANNEL_ACCESS_TOKEN`, `LINE_TO`) — ส่งครั้งเดียวต่อเหตุการณ์ ภายใน 5 นาที
+
+## กฎความปลอดภัย
+- หน้าเว็บใช้ได้แค่ publishable key · ห้ามใส่ service_role key / token LINE ในโค้ดหรือ commit
+- ตารางเปิดให้ **อ่าน** อย่างเดียว · การเขียนทุกอย่างผ่าน RPC `SECURITY DEFINER` ที่ตรวจสิทธิ์ + `private.check_rate_limit` + บันทึก `audit_log`
+- ฟังก์ชันใหม่ต้อง revoke execute จาก anon/public แล้ว grant เฉพาะที่ใช้
+
+## วิธีทำงาน
+- Migration: `supabase/migrations/<YYYYMMDDHHMMSS>_<name>.sql` → apply ผ่าน Supabase MCP แล้ว
+  `update supabase_migrations.schema_migrations set version='<timestamp>' where name='<name>'`
+- ทดสอบ RPC ด้วย DO block + `set local role anon` แล้ว `raise exception 'TEST-RESULT ...'` ให้ rollback
+- นำเข้าข้อมูลเก่า: `scripts/build-legacy-import.cjs` (ไฟล์ทำงานอยู่ใน `review/` ไม่ commit)
+- ก่อน commit: `npm run build` ต้องผ่าน · commit message ภาษาอังกฤษ · ตอบผู้ใช้เป็นภาษาไทย
