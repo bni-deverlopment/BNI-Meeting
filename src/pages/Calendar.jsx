@@ -8,6 +8,8 @@ import {
 } from '../lib/data';
 
 const pad = (n) => String(n).padStart(2, '0');
+// ชื่อวันแบบย่อสำหรับจอมือถือ
+const WEEKDAYS_SHORT = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'];
 
 export default function Calendar() {
   const [params, setParams] = useSearchParams();
@@ -76,15 +78,18 @@ export default function Calendar() {
         ))}
       </div>
 
-      <div className="overflow-x-auto">
-        <div className="min-w-[760px] overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
+      <div>
+        <div className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
           <div className="grid grid-cols-7 bg-navy text-center text-sm text-white">
             {WEEKDAYS.map((w, i) => (
-              <div key={w} className={`py-2 ${i === 0 || i === 6 ? 'text-red-200' : ''}`}>{w}</div>
+              <div key={w} className={`py-2 ${i === 0 || i === 6 ? 'text-red-200' : ''}`}>
+                <span className="sm:hidden">{WEEKDAYS_SHORT[i]}</span>
+                <span className="hidden sm:inline">{w}</span>
+              </div>
             ))}
           </div>
           <div className="grid grid-cols-7">
-            {Array.from({ length: startDow }, (_, i) => <div key={`x${i}`} className="min-h-28 border-t border-r border-slate-100 bg-slate-50" />)}
+            {Array.from({ length: startDow }, (_, i) => <div key={`x${i}`} className="min-h-16 border-t border-r border-slate-100 bg-slate-50 sm:min-h-28" />)}
             {Array.from({ length: daysInMonth }, (_, i) => {
               const d = i + 1;
               const ds = `${ym}-${pad(d)}`;
@@ -94,13 +99,25 @@ export default function Calendar() {
                 <div
                   key={ds}
                   onClick={() => list.length && setDay(ds)}
-                  className={`min-h-28 border-t border-r border-slate-100 p-1.5 ${list.length ? 'cursor-pointer hover:bg-slate-50' : ''} ${
+                  className={`min-h-16 min-w-0 border-t border-r border-slate-100 p-1 sm:min-h-28 sm:p-1.5 ${list.length ? 'cursor-pointer hover:bg-slate-50' : ''} ${
                     dow === 0 || dow === 6 ? 'bg-slate-50/70' : ''
                   }`}
                 >
                   <div className={`mb-1 inline-flex h-6 min-w-6 items-center justify-center rounded-full px-1 text-sm ${ds === today ? 'bg-bni-red font-semibold text-white' : 'text-slate-500'}`}>
                     {d}
                   </div>
+                  {/* มือถือ: จุดสีห้อง + จำนวน · จอใหญ่: แถบรายการ */}
+                  {list.length > 0 && (
+                    <div className="sm:hidden">
+                      <div className="flex flex-wrap gap-0.5">
+                        {list.slice(0, 6).map((b) => (
+                          <span key={b.id} className="h-2 w-2 rounded-full" style={{ background: color(b.room_id)[1] }} />
+                        ))}
+                      </div>
+                      <div className="mt-0.5 text-[10px] leading-tight text-slate-500">{list.length} รายการ</div>
+                    </div>
+                  )}
+                  <div className="hidden sm:block">
                   {list.slice(0, 3).map((b) => {
                     const c = color(b.room_id);
                     return (
@@ -110,6 +127,7 @@ export default function Calendar() {
                     );
                   })}
                   {list.length > 3 && <div className="text-xs text-slate-500">+{list.length - 3} รายการ</div>}
+                  </div>
                 </div>
               );
             })}
