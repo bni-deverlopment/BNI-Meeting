@@ -18,6 +18,7 @@
 - จอหน้าห้อง `/display/<room id>` + ปุ่มจองด่วน 30/60/90 นาที (เริ่มช่วง 30 นาทีปัจจุบัน)
 - รูปเก็บใน Storage bucket `meeting-photos/<reservation_id>/...` · รูปเก่าเป็น `photo.legacy_drive_id` (ลิงก์ Google Drive)
 - แจ้งเตือน LINE: Edge Function `line-notify` (secrets `LINE_CHANNEL_ACCESS_TOKEN`, `LINE_TO`) — ส่งครั้งเดียวต่อเหตุการณ์ ภายใน 5 นาที
+- หา Group ID: Edge Function `line-webhook` (verify_jwt=false, ตรวจ x-line-signature ด้วย secret `LINE_CHANNEL_SECRET`) — บอทตอบ ID เมื่อถูกเชิญเข้ากลุ่ม หรือพิมพ์ `groupid`
 
 ## กฎความปลอดภัย
 - หน้าเว็บใช้ได้แค่ publishable key · ห้ามใส่ service_role key / token LINE ในโค้ดหรือ commit
