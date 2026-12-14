@@ -3,6 +3,9 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "bni-meeting",
   "compatibility_date": "2026-12-01",
+  // เปิด URL bni-meeting.<subdomain>.workers.dev
+  "workers_dev": true,
+  "preview_urls": true,
   "assets": {
     "directory": "./dist",
     // React Router: ทุก path ที่ไม่ใช่ไฟล์จริง ให้ส่ง index.html
