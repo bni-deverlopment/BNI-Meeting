@@ -1,0 +1,285 @@
+/* สไตล์จากระบบเดิม (Apps Script) — หน้าหลัก / แอดมิน / ฟอร์มจอง
+   ใช้ class นำหน้า lg- เพื่อไม่ชนกับ Tailwind */
+:root {
+  --navy: #1a3460;
+  --navy-deep: #0f2240;
+  --navy-soft: #30476f;
+  --red: #ec1c24;
+  --red-deep: #b5141b;
+  --bni-gradient-bg: linear-gradient(135deg, #0f2240 0%, #1a3460 42%, #6e1f33 78%, #ec1c24 100%);
+  --bni-gradient-btn: linear-gradient(120deg, var(--navy) 0%, var(--navy-soft) 50%, var(--red) 135%);
+}
+
+@keyframes lg-fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes lg-slideIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes lg-spin { to { transform: rotate(360deg); } }
+
+/* พื้นหลังไล่สี น้ำเงิน→แดง เต็มจอ + จัดการ์ดกลางจอ */
+.lg-shell {
+  font-family: 'Kanit', sans-serif;
+  min-height: 100vh;
+  background: var(--bni-gradient-bg);
+  background-attachment: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.lg-card {
+  width: 100%;
+  max-width: 520px;
+  background: #fff;
+  border-radius: 22px;
+  padding: 36px 30px;
+  box-shadow: 0 24px 70px rgba(15, 34, 64, 0.35);
+  animation: lg-fadeIn 0.5s ease-out;
+}
+.lg-logo { display: block; width: 120px; margin: 0 auto 16px; }
+.lg-title {
+  text-align: center;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.25;
+  background: linear-gradient(120deg, var(--navy) 0%, var(--navy-soft) 55%, var(--red) 110%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.lg-subtitle { text-align: center; font-size: 14px; font-weight: 300; color: #6b7280; margin: 4px 0 26px; }
+.lg-hint { text-align: center; font-size: 12px; font-weight: 300; color: #9aa3b2; margin-top: 20px; }
+.lg-hint a { color: #9aa3b2; text-decoration: underline; }
+.lg-hint a:hover { color: var(--navy); }
+
+/* ปุ่มเมนูใหญ่ไล่สี */
+.main-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  text-decoration: none;
+  border: none;
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin-bottom: 14px;
+  font-family: 'Kanit', sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.2s;
+}
+.main-btn:hover { transform: translateY(-2px); }
+.main-btn .ico { font-size: 26px; line-height: 1; }
+.main-btn .txt small { display: block; font-size: 12px; font-weight: 300; opacity: 0.85; }
+.btn-book { background: linear-gradient(120deg, var(--navy) 0%, var(--navy-soft) 60%, var(--red) 140%); box-shadow: 0 6px 18px rgba(26, 52, 96, 0.3); }
+.btn-dash { background: linear-gradient(120deg, #0e7c86 0%, #0d9488 100%); box-shadow: 0 6px 18px rgba(13, 148, 136, 0.3); }
+.btn-cal { background: linear-gradient(120deg, #b45309 0%, #d97706 100%); box-shadow: 0 6px 18px rgba(180, 83, 9, 0.3); }
+.btn-gallery { background: linear-gradient(120deg, #6d28d9 0%, #8b5cf6 100%); box-shadow: 0 6px 18px rgba(109, 40, 217, 0.3); }
+.btn-display { background: linear-gradient(120deg, #334155 0%, #64748b 100%); box-shadow: 0 6px 18px rgba(51, 65, 85, 0.3); }
+
+.logout-btn {
+  width: 100%;
+  margin-top: 14px;
+  font-family: 'Kanit', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--red);
+  background: #fff;
+  border: 1.5px solid #f3c9cb;
+  border-radius: 12px;
+  padding: 11px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.logout-btn:hover { background: #fdeeef; }
+
+.google-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  font-family: 'Kanit', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: #fff;
+  background: var(--bni-gradient-btn);
+  border: none;
+  border-radius: 11px;
+  padding: 13px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(26, 52, 96, 0.3);
+}
+.google-btn .g { display: inline-flex; background: #fff; border-radius: 50%; padding: 3px; }
+.lg-note { border-radius: 11px; padding: 12px 14px; font-size: 14px; margin-bottom: 8px; }
+.lg-note.ok { background: #e7f6ec; color: #1b6e3a; border: 1px solid #bfe6cb; }
+.lg-note.warn { background: #fff7e6; color: #92400e; border: 1px solid #fde1a8; }
+
+/* ปุ่ม "← กลับหน้าหลัก" แบบเม็ดยา */
+.back-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--navy);
+  background: #f1f4f9;
+  border: 1px solid #e3e7ee;
+  border-radius: 999px;
+  padding: 8px 16px;
+  margin-bottom: 22px;
+  transition: background 0.15s;
+}
+.back-home:hover { background: #e5eaf2; }
+
+/* ---------- ฟอร์มจอง ---------- */
+.lg-book {
+  width: 100%;
+  max-width: 480px;
+  background: #fff;
+  border-radius: 22px;
+  padding: 38px 32px;
+  box-shadow: 0 24px 70px rgba(15, 34, 64, 0.35);
+  animation: lg-fadeIn 0.5s ease-out;
+}
+.lg-book .lg-logo { width: 130px; margin-bottom: 18px; }
+.lg-book .lg-title { font-size: 26px; line-height: 1.3; margin-bottom: 6px; }
+.lg-book .lg-subtitle { font-size: 15px; margin: 0 0 28px; }
+
+.lg-form .form-group { margin-bottom: 18px; }
+.lg-form label.fl { display: block; font-size: 14px; font-weight: 500; color: var(--navy); margin-bottom: 8px; }
+.lg-form label.fl .req { color: var(--red); }
+.lg-form .optional { font-size: 12px; font-weight: 300; color: #9aa3b2; }
+.lg-form input[type='text'],
+.lg-form input:not([type]),
+.lg-form select,
+.lg-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid #e3e7ee;
+  background: #fff;
+  border-radius: 11px;
+  font-family: 'Kanit', sans-serif;
+  font-size: 15px;
+  transition: all 0.25s ease;
+  color: #1f2937;
+}
+.lg-form input:focus,
+.lg-form select:focus,
+.lg-input:focus {
+  outline: none;
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px rgba(26, 52, 96, 0.12);
+}
+.lg-form input::placeholder { color: #9ca3af; font-weight: 300; }
+.lg-form option { color: #1f2937; font-weight: 400; }
+.lg-form option:disabled { color: #b4bac6; }
+.lg-form input:disabled,
+.lg-form select:disabled { opacity: 0.6; cursor: not-allowed; background: #f6f7f9; }
+
+.lg-form .checkbox-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 12px;
+  border: 2px solid #e3e7ee;
+  border-radius: 11px;
+  padding: 12px 14px;
+  max-height: 210px;
+  overflow-y: auto;
+}
+.lg-form .chk {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 300;
+  color: #374151;
+  cursor: pointer;
+  padding: 2px 0;
+}
+.lg-form .chk input { width: 17px; height: 17px; accent-color: var(--navy); cursor: pointer; flex-shrink: 0; }
+.lg-form .chk span { line-height: 1.2; }
+
+/* ช่องวันที่ วว/ดด/ปปปป */
+.date-wrap { position: relative; }
+.date-wrap .date-visible { cursor: pointer; background: #fff; }
+.date-wrap .date-ico { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: 18px; pointer-events: none; opacity: 0.75; }
+.date-wrap .date-native { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; }
+
+.lg-submit {
+  width: 100%;
+  padding: 15px;
+  background: var(--bni-gradient-btn);
+  color: #fff;
+  border: none;
+  border-radius: 11px;
+  font-family: 'Kanit', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  margin-top: 8px;
+  box-shadow: 0 6px 18px rgba(26, 52, 96, 0.3);
+}
+.lg-submit:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 9px 26px rgba(236, 28, 36, 0.3); }
+.lg-submit:active:not(:disabled) { transform: translateY(0); }
+.lg-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.lg-loading { text-align: center; margin-top: 20px; }
+.lg-loading p { color: #6b7280; font-weight: 300; }
+.lg-spinner {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 10px;
+  border: 3px solid rgba(26, 52, 96, 0.18);
+  border-top-color: var(--red);
+  border-radius: 50%;
+  animation: lg-spin 0.8s linear infinite;
+}
+
+.lg-message {
+  padding: 12px 16px;
+  margin-top: 20px;
+  border-radius: 11px;
+  text-align: center;
+  font-size: 14px;
+  animation: lg-slideIn 0.3s ease-out;
+}
+.lg-message.success { background: #e7f6ec; color: #1b6e3a; border: 1px solid #bfe6cb; }
+.lg-message.error { background: #fdeaea; color: #9b1c23; border: 1px solid #f5c2c4; }
+.lg-message a,
+.lg-message button { color: inherit; text-decoration: underline; background: none; border: 0; cursor: pointer; font: inherit; }
+
+@media (max-width: 480px) {
+  .lg-book { padding: 30px 22px; }
+  .lg-book .lg-title { font-size: 22px; }
+  .lg-book .lg-logo { width: 110px; }
+}
+@media (max-width: 460px) {
+  .lg-form .checkbox-grid { grid-template-columns: 1fr; }
+}
+/* จอกว้าง (PC): การ์ดแนวนอน ฟอร์ม 2 คอลัมน์ */
+@media (min-width: 760px) {
+  .lg-book { max-width: 840px; padding: 40px 46px; }
+  .lg-book .lg-form { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
+  .lg-book .lg-form .span-2 { grid-column: 1 / -1; }
+  .lg-book .lg-form .checkbox-grid { grid-template-columns: repeat(3, 1fr); max-height: none; }
+}
+
+/* แจ้งเตือนล่างจอ (แบบระบบเดิม) */
+.lg-toast {
+  position: fixed; left: 50%; bottom: 30px; transform: translateX(-50%); z-index: 200;
+  background: rgba(0, 0, 0, 0.82); color: #fff; font-family: 'Kanit', sans-serif; font-size: 14px;
+  padding: 10px 20px; border-radius: 10px; max-width: 90vw; text-align: center;
+  animation: lg-slideIn 0.3s ease-out;
+}
+.lg-toast.error { background: rgba(155, 28, 35, 0.92); }

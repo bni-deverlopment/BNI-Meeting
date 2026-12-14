@@ -8,47 +8,55 @@ export default function Admin() {
   if (loading) return <Spinner />;
 
   return (
-    <div className="flex min-h-screen items-center justify-center p-4">
-      <div className="card w-full max-w-sm text-center">
-        <img src="/logo.png" alt="BNI" className="mx-auto h-16" />
-        <h1 className="mt-3 text-xl font-semibold text-navy">ผู้ดูแลระบบ</h1>
+    <div className="lg-shell">
+      <div className="lg-card">
+        <img className="lg-logo" src="/logo.png" alt="BNI" />
+        <h1 className="lg-title">ระบบจองห้องประชุม BNI</h1>
+        <p className="lg-subtitle">เมนูผู้ดูแล (แอดมิน)</p>
 
         {!session && (
           <>
-            <p className="mt-1 mb-5 text-sm text-slate-500">เข้าสู่ระบบด้วยบัญชี Google ที่ได้รับสิทธิ์ผู้ดูแล</p>
-            <button className="btn-secondary w-full py-3" onClick={signIn}>
-              <GoogleIcon /> เข้าสู่ระบบด้วย Google
+            <p className="lg-subtitle" style={{ marginTop: -14 }}>เข้าสู่ระบบด้วยบัญชี Google ที่ได้รับสิทธิ์ผู้ดูแล</p>
+            <button className="google-btn" onClick={signIn}>
+              <span className="g"><GoogleIcon /></span> เข้าสู่ระบบด้วย Google
             </button>
           </>
         )}
 
         {session && isAdmin && (
           <>
-            <p className="mt-1 mb-5 text-sm text-emerald-700">เข้าสู่ระบบแล้ว: {email}</p>
-            <div className="space-y-2">
-              <Link to="/dashboard" className="btn-primary w-full">📊 Dashboard (จัดการการจอง)</Link>
-              <Link to="/calendar" className="btn-secondary w-full">📆 ปฏิทินการจอง</Link>
-              <Link to="/display" className="btn-secondary w-full">🖥️ ลิงก์จอหน้าห้อง</Link>
-            </div>
+            <div className="lg-note ok">เข้าสู่ระบบแล้ว: {email}</div>
+            <Link to="/dashboard" className="main-btn btn-dash">
+              <span className="ico">📊</span>
+              <span className="txt">Dashboard (ยกเลิกได้)<small>จัดการ/แก้ไข/ยกเลิกการจอง</small></span>
+            </Link>
+            <Link to="/calendar" className="main-btn btn-cal">
+              <span className="ico">📆</span>
+              <span className="txt">ปฏิทินการจอง<small>ดูภาพรวมทั้งเดือน</small></span>
+            </Link>
+            <Link to="/display" className="main-btn btn-display">
+              <span className="ico">🖥️</span>
+              <span className="txt">จอหน้าห้อง<small>ลิงก์สำหรับแท็บเล็ตหน้าห้องประชุม</small></span>
+            </Link>
           </>
         )}
 
         {session && !isAdmin && (
-          <p className="mt-2 mb-4 rounded-xl bg-amber-50 p-3 text-sm text-amber-800">
+          <div className="lg-note warn">
             บัญชี {email} ยังไม่ได้รับสิทธิ์ผู้ดูแล
             <br />
             กรุณาติดต่อผู้ดูแลระบบ
-          </p>
+          </div>
         )}
 
         {session && (
-          <button className="mt-4 text-sm text-slate-500 underline" onClick={signOut}>
-            🔓 ออกจากระบบ
-          </button>
+          <button className="logout-btn" onClick={signOut}>🔓 ออกจากระบบแอดมิน</button>
         )}
-        <div className="mt-4">
-          <Link to="/" className="text-sm text-slate-400 hover:text-navy">← กลับหน้าหลัก</Link>
-        </div>
+        <p className="lg-hint">
+          หน้านี้สำหรับผู้ดูแลระบบ (แอดมิน) เท่านั้น
+          <br />
+          <Link to="/">← กลับหน้าหลัก</Link>
+        </p>
       </div>
     </div>
   );

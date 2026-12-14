@@ -4,9 +4,11 @@ import { ddmmyyyy } from '../lib/data';
 
 export function Spinner({ text = 'กำลังโหลดข้อมูล...' }) {
   return (
-    <div className="flex items-center justify-center gap-3 py-16 text-slate-500">
-      <span className="h-5 w-5 animate-spin rounded-full border-2 border-slate-300 border-t-navy" />
-      {text}
+    <div className="lg-shell">
+      <div className="lg-loading">
+        <div className="lg-spinner" style={{ borderColor: 'rgba(255,255,255,0.25)', borderTopColor: '#ec1c24' }} />
+        <p style={{ color: '#fff' }}>{text}</p>
+      </div>
     </div>
   );
 }
@@ -76,15 +78,7 @@ export function useToast() {
     clearTimeout(timer.current);
     timer.current = setTimeout(() => setMsg(null), 3500);
   };
-  const node = msg ? (
-    <div
-      className={`fixed bottom-6 left-1/2 z-[60] -translate-x-1/2 rounded-xl px-5 py-3 text-white shadow-lg ${
-        msg.type === 'error' ? 'bg-red-600' : msg.type === 'success' ? 'bg-emerald-600' : 'bg-slate-800'
-      }`}
-    >
-      {msg.text}
-    </div>
-  ) : null;
+  const node = msg ? <div className={`lg-toast ${msg.type}`}>{msg.text}</div> : null;
   return [node, show];
 }
 
