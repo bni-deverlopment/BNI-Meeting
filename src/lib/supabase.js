@@ -8,7 +8,8 @@ if (!url || !key) {
 }
 
 export const supabase = createClient(url, key, {
-  auth: { persistSession: true, autoRefreshToken: true },
+  // เก็บการล็อกอินแอดมินไว้แค่ในแท็บนี้ (ปิดแท็บ = ออกจากระบบ) เหมือนระบบเดิม — ปลอดภัยกับคอมกลางในโรงงาน
+  auth: { persistSession: true, autoRefreshToken: true, storage: window.sessionStorage },
 });
 
 // แปลง error จาก Supabase ให้เป็นข้อความภาษาไทย
