@@ -18,7 +18,7 @@
 - 4 ห้อง (ตาราง `room`) · จองได้ 08:00–17:00 ทีละ 30 นาที · ห้ามเวลาซ้อน (exclusion constraint `reservation_no_overlap`)
 - หัวข้อ "อื่นๆ" ต้องกรอกรายละเอียด · ยกเลิก = soft delete (`cancelled_at`) ไม่ลบจริง
 - จอหน้าห้อง `/display/<room id>` + ปุ่มจองด่วน 30/60/90 นาที (เริ่มช่วง 30 นาทีปัจจุบัน)
-- รูปเก็บใน Storage bucket `meeting-photos/<reservation_id>/...` · รูปเก่าเป็น `photo.legacy_drive_id` (ลิงก์ Google Drive)
+- รูปเก็บใน Storage bucket `meeting-photos/<reservation_id>/...` · รูปเก่า 78 รูปย้ายจาก Google Drive แล้ว (17 ธ.ค. 2569) เป็น `<reservation_id>/legacy-<drive id>.jpg` กว้างไม่เกิน 2000 px · ยังเก็บ `photo.legacy_drive_id` ไว้อ้างอิง (หน้าเว็บใช้ `storage_path` ก่อนเสมอ)
 - แจ้งเตือน LINE: Edge Function `line-notify` (secrets `LINE_CHANNEL_ACCESS_TOKEN`, `LINE_TO`) — ส่งครั้งเดียวต่อเหตุการณ์ ภายใน 5 นาที
 - หา Group ID: Edge Function `line-webhook` (verify_jwt=false, ตรวจ x-line-signature ด้วย secret `LINE_CHANNEL_SECRET`) — บอทตอบ ID เมื่อถูกเชิญเข้ากลุ่ม หรือพิมพ์ `groupid`
 
@@ -41,6 +41,6 @@
   1. ผู้ดูแลเปลี่ยน PIN ชั่วคราว (PIN เคยอยู่ในแชท) — ผู้ใช้ทำเองใน SQL Editor, Claude ไม่ต้องรู้ค่า
   2. นำเข้าการจองจาก Sheet รอบสุดท้าย (ข้อมูลนำเข้าล่าสุดถึง 14 ธ.ค. 2569) — ระวังรายการซ้ำกับที่จองในระบบใหม่แล้ว
   3. เปลี่ยน secret `LINE_TO` เป็น Group ID กลุ่มจริง + คืนค่า Webhook URL ของบอทถ้าเคยเปลี่ยน
-  4. (ถ้าต้องการ) ย้ายรูปเก่า 78 รูปจาก Google Drive เข้า Storage — บางรูปโหลดไม่ขึ้นเพราะสิทธิ์แชร์ Drive
+  4. ✅ ย้ายรูปเก่า 78 รูปจาก Google Drive เข้า Storage แล้ว (17 ธ.ค. 2569 · บันทึกใน `audit_log` action `photo_migrate_drive`) — รูป id 62/63 (การจอง #176) ขนาดไฟล์เท่ากัน อาจซ้ำ
   5. (แนะนำ) ปิด "Allow new users to sign up" ใน Supabase Auth
 - ไม่ได้ใช้: ล็อกอิน Google (โค้ด `signIn` ใน `src/lib/auth.jsx` ยังอยู่ แต่ไม่มีปุ่ม และยังไม่ได้ตั้ง OAuth)
