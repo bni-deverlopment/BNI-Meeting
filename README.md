@@ -17,9 +17,20 @@
 ## พัฒนา
 ```
 npm install
-cp .env.example .env.local   # ใส่ VITE_SUPABASE_URL / VITE_SUPABASE_PUBLISHABLE_KEY
-npm run dev
+npm run dev        # http://localhost:5180 (ใช้ค่าจาก .env.development ที่อยู่ใน repo แล้ว ไม่ต้องสร้างไฟล์ .env เอง)
 ```
+
+### ไฟล์ตั้งค่า (.env)
+| ไฟล์ | ขึ้น GitHub | ใช้ตอน |
+|---|---|---|
+| `.env.development` | ✅ | `npm run dev` |
+| `.env.production` | ✅ | `npm run build` / Cloudflare |
+| `.env.example` | ✅ | ตัวอย่าง |
+| `.env.local` | ❌ (ไม่จำเป็น) | ใส่เฉพาะถ้าอยากชี้ไป Supabase อื่นชั่วคราว |
+
+ทั้งหมดมีแค่ URL + **publishable key** ซึ่งออกแบบให้อยู่ในหน้าเว็บได้ (สิทธิ์จริงคุมด้วย RLS/RPC ในฐานข้อมูล)
+**ค่าลับจริง** (LINE token/secret, Group ID, PIN แอดมิน) ไม่อยู่ในไฟล์ใดๆ — อยู่ใน Supabase เท่านั้น:
+Edge Functions → Secrets (`LINE_CHANNEL_ACCESS_TOKEN`, `LINE_CHANNEL_SECRET`, `LINE_TO`) และ Authentication (PIN)
 
 ## Deploy (Cloudflare Workers)
 Cloudflare Dashboard → Workers & Pages → Create → Import a repository → `BNI-Meeting`

@@ -23,7 +23,7 @@
 - หา Group ID: Edge Function `line-webhook` (verify_jwt=false, ตรวจ x-line-signature ด้วย secret `LINE_CHANNEL_SECRET`) — บอทตอบ ID เมื่อถูกเชิญเข้ากลุ่ม หรือพิมพ์ `groupid`
 
 ## กฎความปลอดภัย
-- หน้าเว็บใช้ได้แค่ publishable key · ห้ามใส่ service_role key / token LINE ในโค้ดหรือ commit
+- หน้าเว็บใช้ได้แค่ publishable key (อยู่ใน `.env.development` / `.env.production` ที่ commit แล้ว) · ห้ามใส่ service_role key / token LINE / PIN ในโค้ดหรือ commit — ค่าลับอยู่ใน Supabase Secrets/Auth เท่านั้น
 - ตารางเปิดให้ **อ่าน** อย่างเดียว · การเขียนทุกอย่างผ่าน RPC `SECURITY DEFINER` ที่ตรวจสิทธิ์ + `private.check_rate_limit` + บันทึก `audit_log`
 - ฟังก์ชันใหม่ต้อง revoke execute จาก anon/public แล้ว grant เฉพาะที่ใช้
 
