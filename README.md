@@ -36,3 +36,6 @@ Edge Functions → Secrets (`LINE_CHANNEL_ACCESS_TOKEN`, `LINE_CHANNEL_SECRET`, 
 Cloudflare Dashboard → Workers & Pages → Create → Import a repository → `BNI-Meeting`
 - Build command: `npm run build` · Deploy command: `npx wrangler deploy`
 - ชื่อ Worker: `bni-meeting` (ตาม `wrangler.jsonc`)
+
+## ผู้ดูแลคนใหม่
+เริ่มที่ [docs/ONBOARDING.md](docs/ONBOARDING.md) — สิทธิ์ที่ต้องขอ, ติดตั้ง, เชื่อม Claude Code, ข้อความแรกที่ใช้สั่ง Claude
