@@ -1,6 +1,7 @@
 // ปฏิทินการจองรายเดือน
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
+import { useHome } from '../lib/auth';
 import PhotoModal from '../components/PhotoModal';
 import {
   deptAbbr, hm, loadMaster, loadRange, ROOM_COLORS, TH_MONTHS, thaiDate, todayStr, topicText, WEEKDAYS,
@@ -11,6 +12,7 @@ const pad = (n) => String(n).padStart(2, '0');
 const WEEKDAYS_SHORT = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'];
 
 export default function Calendar() {
+  const home = useHome();
   const [params, setParams] = useSearchParams();
   const ym = params.get('m') || todayStr().slice(0, 7);
   const [y, m] = ym.split('-').map(Number);
@@ -54,14 +56,14 @@ export default function Calendar() {
     <div className="pg-cal">
       <div className="header">
         <div className="brand">
-          <Link to="/" className="logo-chip"><img src="/logo.png" alt="BNI" /></Link>
+          <Link to={home.to} className="logo-chip"><img src="/logo.png" alt="BNI" /></Link>
           <div className="title">
             <h1>ปฏิทินการจองห้องประชุม</h1>
             <div className="sub">{rows ? <>รวม {rows.length} การจองในเดือนนี้</> : '\u00a0'}</div>
           </div>
         </div>
         <div className="cal-right">
-          <Link className="home-link" to="/">← หน้าหลัก</Link>
+          <Link className="home-link" to={home.to}>← {home.label}</Link>
           <Link className="home-link" to="/dashboard">📊 Dashboard</Link>
           <div className="month-bar">
             <button className="arrow" title="เดือนก่อน" onClick={() => shift(-1)}>‹</button>

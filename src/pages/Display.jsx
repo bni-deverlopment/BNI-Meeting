@@ -2,6 +2,7 @@
 // แสดงสถานะว่าง/ไม่ว่าง, การประชุมถัดไป, ตารางวันนี้ และปุ่มจองด่วน
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router';
+import { useHome } from '../lib/auth';
 import { Clock, Spinner } from '../components/ui';
 import { CLOSE_MIN, deptAbbr, hm, loadDay, loadMaster, nowMin, OPEN_MIN, thaiDate, todayStr, toMin, topicText } from '../lib/data';
 import { notifyLine, rpc } from '../lib/supabase';
@@ -151,6 +152,7 @@ export default function Display() {
 }
 
 function RoomPicker() {
+  const home = useHome();
   const [rooms, setRooms] = useState(null);
   useEffect(() => {
     loadMaster().then((m) => setRooms(m.rooms));
@@ -171,7 +173,7 @@ function RoomPicker() {
             </Link>
           ))
         )}
-        <p className="lg-hint"><Link to="/">← กลับหน้าหลัก</Link></p>
+        <p className="lg-hint"><Link to={home.to}>← กลับ{home.label}</Link></p>
       </div>
     </div>
   );

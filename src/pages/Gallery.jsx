@@ -1,10 +1,12 @@
 // ภาพการประชุมทั้งหมด จัดกลุ่มตามการประชุม (ใหม่สุดขึ้นก่อน)
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
+import { useHome } from '../lib/auth';
 import PhotoModal from '../components/PhotoModal';
 import { hm, loadGallery, loadMaster, photoUrl, thaiDate, topicText } from '../lib/data';
 
 export default function Gallery() {
+  const home = useHome();
   const [master, setMaster] = useState(null);
   const [groups, setGroups] = useState(null);
   const [error, setError] = useState('');
@@ -29,13 +31,13 @@ export default function Gallery() {
       <div className="wrap">
         <div className="top">
           <div className="brand">
-            <Link to="/" className="logo-badge"><img src="/logo.png" alt="BNI" /></Link>
+            <Link to={home.to} className="logo-badge"><img src="/logo.png" alt="BNI" /></Link>
             <div className="ttl">
               <h1>ภาพการประชุม</h1>
               <p>ย้อนดูและเพิ่มภาพการประชุมทั้งหมด</p>
             </div>
           </div>
-          <Link className="home-link" to="/">← กลับหน้าหลัก</Link>
+          <Link className="home-link" to={home.to}>← กลับ{home.label}</Link>
         </div>
 
         {!groups ? (

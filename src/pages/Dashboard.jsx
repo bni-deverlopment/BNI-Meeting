@@ -3,13 +3,14 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { Clock, useToast } from '../components/ui';
 import PhotoModal from '../components/PhotoModal';
-import { useAuth } from '../lib/auth';
+import { useAuth, useHome } from '../lib/auth';
 import {
   addDays, CLOSE_MIN, ddmmyyyy, deptAbbr, fromMin, hm, loadDay, loadMaster, nowMin, OPEN_MIN, STEP, thaiDate, todayStr, toMin, topicText,
 } from '../lib/data';
 import { notifyLine, rpc } from '../lib/supabase';
 
 export default function Dashboard() {
+  const home = useHome();
   const { isAdmin } = useAuth();
   const [params, setParams] = useSearchParams();
   const date = params.get('date') || todayStr();
@@ -88,7 +89,7 @@ export default function Dashboard() {
     <div className="pg-dash">
       <div className="header">
         <div className="brand">
-          <Link to="/" className="logo-chip"><img src="/logo.png" alt="BNI" /></Link>
+          <Link to={home.to} className="logo-chip"><img src="/logo.png" alt="BNI" /></Link>
           <div className="title">
             <h1>Dashboard ภาพรวมการจองห้องประชุม</h1>
             <div className="sub">
@@ -98,7 +99,7 @@ export default function Dashboard() {
           </div>
         </div>
         <div className="header-right">
-          <Link className="home-link" to="/">← หน้าหลัก</Link>
+          <Link className="home-link" to={home.to}>← {home.label}</Link>
           <Link className="cal-link" to={`/calendar?m=${date.slice(0, 7)}`}>📆 ปฏิทินการจองรายเดือน</Link>
           <div className="date-bar">
             <button title="วันก่อนหน้า" onClick={() => setDate(addDays(date, -1))}>‹</button>

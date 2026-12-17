@@ -1,6 +1,7 @@
 // ฟอร์มจองห้องประชุม (ไม่ต้องล็อกอิน)
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router';
+import { useHome } from '../lib/auth';
 import { ErrorBox, Spinner } from '../components/ui';
 import { ddmmyyyy, endSlots, loadDay, loadMaster, startSlots, thaiDate, todayStr } from '../lib/data';
 import { notifyLine, rpc } from '../lib/supabase';
@@ -8,6 +9,7 @@ import { notifyLine, rpc } from '../lib/supabase';
 const EMPTY = { room: '', date: '', start: '', end: '', name: '', department: '', related: [], topic: '', details: '' };
 
 export default function Book() {
+  const home = useHome();
   const [master, setMaster] = useState(null);
   const [form, setForm] = useState(EMPTY);
   const [dayBookings, setDayBookings] = useState(null); // การจองของห้อง+วันที่ที่เลือก
@@ -76,7 +78,7 @@ export default function Book() {
         <h1 className="lg-title">ระบบจองห้องประชุม BNI</h1>
         <p className="lg-subtitle">กรอกข้อมูลเพื่อจองห้องประชุม</p>
 
-        <Link className="back-home" to="/">← กลับหน้าหลัก</Link>
+        <Link className="back-home" to={home.to}>← กลับ{home.label}</Link>
 
         <form onSubmit={submit} className="lg-form">
           <div className="form-group">

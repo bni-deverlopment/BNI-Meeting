@@ -53,3 +53,9 @@ export function AuthProvider({ children }) {
 }
 
 export const useAuth = () => useContext(AuthCtx);
+
+// ปลายทางของปุ่ม "กลับ" — แอดมินที่ล็อกอินอยู่กลับไปเมนูแอดมิน, คนทั่วไปกลับหน้าหลัก
+export function useHome() {
+  const { isAdmin } = useAuth();
+  return isAdmin ? { to: '/admin', label: 'หน้าแอดมิน' } : { to: '/', label: 'หน้าหลัก' };
+}
