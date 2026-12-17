@@ -3,6 +3,8 @@
 ทำตามลำดับ ครั้งแรกใช้เวลาประมาณ 20–30 นาที
 
 ## 1. สิทธิ์ที่ต้องมี (ขอจากเจ้าของบัญชี)
+> ถ้าเป็นเจ้าของบัญชี GitHub org / Supabase / Cloudflare / LINE อยู่แล้ว ข้ามข้อนี้ได้ — แค่ล็อกอินบัญชีเดิม
+
 | บริการ | ต้องได้สิทธิ์อะไร | ใช้ทำอะไร |
 |---|---|---|
 | **GitHub** org `bni-deverlopment` | Write ใน repo `BNI-Meeting` (Settings → Collaborators) | push โค้ด = deploy เว็บ |
@@ -13,9 +15,18 @@
 > ไม่ต้องขอไฟล์ `.env` หรือรหัสใดๆ จากใคร — ค่าลับทั้งหมดอยู่ใน Supabase (Edge Functions → Secrets และ Authentication)
 
 ## 2. ติดตั้งในเครื่อง
-1. **Git** — https://git-scm.com
-2. **Node.js 22** (LTS) — https://nodejs.org
-3. **Claude Code** — แอป Claude (Desktop) แท็บ Code หรือ CLI `claude`
+**แนะนำให้ `git clone` จาก GitHub — ไม่ต้องก๊อปโฟลเดอร์จากเครื่องคนอื่น** (โฟลเดอร์ในเครื่องคนอื่นมี node_modules หนักหลายร้อย MB, ไฟล์ข้อมูลเก่าใน `review/` และตั้งค่า git เป็นบัญชีของเจ้าของเครื่องเดิม)
+
+1. **Claude Code** — แอป Claude (Desktop) แท็บ Code (ติดตั้งอันนี้ก่อน)
+2. **Git** และ **Node.js LTS** (เวอร์ชัน 22 ขึ้นไป) — ติดตั้งเองด้วย PowerShell 2 บรรทัดนี้ หรือพิมพ์บอก Claude Code ว่า "ช่วยติดตั้ง Git กับ Node.js LTS ให้หน่อย" แล้วกดอนุญาตเมื่อมันขอรันคำสั่ง
+   ```powershell
+   winget install --id Git.Git -e
+   ```
+   ```powershell
+   winget install --id OpenJS.NodeJS.LTS -e
+   ```
+   ติดตั้งเสร็จให้ **ปิดแล้วเปิด Claude / PowerShell ใหม่** หนึ่งครั้ง เครื่องถึงจะรู้จักคำสั่ง `git` กับ `npm`
+3. **ดึงโค้ด** — สั่งเองตามด้านล่าง หรือบอก Claude Code ว่า "clone https://github.com/bni-deverlopment/BNI-Meeting.git ไว้ที่ Desktop แล้ว npm install ให้" แล้วเปิดโฟลเดอร์นั้นใน Claude Code
 
 ```powershell
 git clone https://github.com/bni-deverlopment/BNI-Meeting.git
